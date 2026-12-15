@@ -13,6 +13,6 @@ public class MessagePriorityQueueTests
         target.AddOrUpdate(q2);
         target.AddOrUpdate(q1);
         var r1 = target.TryGetNextMessage();
-        Assert.AreEqual(q1, r1);
+        Assert.AreSequenceEqual(q1, r1);
     }
 }

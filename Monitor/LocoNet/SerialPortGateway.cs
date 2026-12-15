@@ -1,6 +1,7 @@
 ﻿using System.IO.Ports;
 
 namespace Tellurian.Trains.LocoNetMonitor.LocoNet;
+
 internal sealed class SerialPortGateway : IDisposable, ISerialPortGateway
 {
     private readonly IOptions<AppSettings> _options;
@@ -35,7 +36,7 @@ internal sealed class SerialPortGateway : IDisposable, ISerialPortGateway
                 _locoNetPort.Write(data, 0, data.Length);
 
             }
-            if (Settings.LocoNet.MinWriteInterval >=10 )
+            if (Settings.LocoNet.MinWriteInterval >= 10)
                 await Task.Delay(Settings.LocoNet.MinWriteInterval, stoppingToken);
 
         }
@@ -110,7 +111,7 @@ internal sealed class SerialPortGateway : IDisposable, ISerialPortGateway
 
     private static async Task WriteReadBytesToFile(TextWriter writer, byte[] data)
     {
-        if (data.Length > 0 )
+        if (data.Length > 0)
         {
             await writer.WriteLineAsync(data.SelectMany(b => b.ToString("X2")).ToArray());
         }

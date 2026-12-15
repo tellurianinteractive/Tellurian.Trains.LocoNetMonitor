@@ -87,7 +87,6 @@ internal class Throttle : IDisposable
     private async Task ReceiveAsync(CancellationToken stoppingToken)
     {
         const int bufferSize = 1024;
-        var p = 0;
         var buffer = new byte[bufferSize];
         while (!stoppingToken.IsCancellationRequested)
         {

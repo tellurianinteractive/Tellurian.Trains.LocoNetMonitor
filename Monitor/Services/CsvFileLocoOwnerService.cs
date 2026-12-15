@@ -33,7 +33,7 @@ public sealed class CsvFileLocoOwnerService : ILocoOwnerService
     private Owner[] UpdateFromFile()
     {
         var owners = new List<Owner>(100);
-        var lines = File.ReadAllText(Path!).Split(Environment.NewLine);
+        var lines = File.ReadAllLines(Path!); // Any line endings: the list may be saved on Windows or Linux.
         foreach (var line in lines)
         {
             var items = line.Split(';');

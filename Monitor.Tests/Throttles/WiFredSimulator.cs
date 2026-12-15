@@ -17,7 +17,6 @@ internal sealed class WiFredSimulator : IDisposable
         Locos = new();
         TcpConnection = new TcpClient();
         CancellationTokenSource = new CancellationTokenSource();
-        State = ThrottleState.StartingUp;
         Settings = settings;
         TimeProvider = timeProvider;
         Logger = logger;
@@ -54,13 +53,10 @@ internal sealed class WiFredSimulator : IDisposable
     private Task? RunTask;
     private NetworkStream? Stream;
 
-    private ThrottleState State;
     private DateTimeOffset LastHeartBeat;
-    private DateTimeOffset LastSpeedUpdate;
     private DateTimeOffset LastActivity;
 
     private byte SpeedOfAttachedLocos { get; set; }
-    private bool IsReversing;
     private bool IsConnectedToServer => TcpConnection.Connected;
 
     public IEnumerable<string> ReceivedMessages => _receivedMessages;
@@ -235,8 +231,6 @@ internal class Locos
     public void SetAll(LocoState state) => States.SetAll(state);
     public void Update(LocoState oldState, LocoState newState) => States.SetWhen(newState, s => s == oldState);
     public bool AreAllInactive => States.All(s => s == LocoState.Inactive);
-
-    private uint Functions = 0;
 
     public async Task UpdateAsync(Func<string, Task> write)
     {

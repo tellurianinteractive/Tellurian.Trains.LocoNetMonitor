@@ -29,7 +29,7 @@ public class WiThrottleServerTests
     static async Task SimulateThrottleConnect()
     {
         using var tcpClient = new TcpClient();
-        await tcpClient.ConnectAsync(IPAddress.Parse("192.168.1.2"), TestSettings.WiThrottleServer.PortNumber);
+        await tcpClient.ConnectAsync(IPAddress.Loopback, TestSettings.WiThrottleServer.PortNumber); // The server listens on every interface.
         if (tcpClient.Connected)
         {
             using var stream = tcpClient.GetStream();

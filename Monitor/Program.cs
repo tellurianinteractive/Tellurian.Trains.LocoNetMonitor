@@ -1,7 +1,6 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Tellurian.Trains.LocoNetMonitor.Slots;
-using Tellurian.Trains.LocoNetMonitor.Throttles;
 using Tellurian.Trains.LocoNetMonitor.Udp;
 
 [assembly: InternalsVisibleTo("Tellurian.Trains.LocoNetMonitor.Tests")]
@@ -11,7 +10,7 @@ IHost host = Host.CreateDefaultBuilder(args)
 .ConfigureServices((context, services) =>
 {
     services.Configure<AppSettings>(context.Configuration.GetSection(nameof(AppSettings)));
-    services.AddSingleton<ISlotTable,SlotTable>();
+    services.AddSingleton<ISlotTable, SlotTable>();
     services.AddSingleton<ILocoOwnerService, CsvFileLocoOwnerService>();
     services.AddSingleton<ITimeProvider, SystemTimeProvider>();
     services.AddHostedService<UdpBroadcaster>();
